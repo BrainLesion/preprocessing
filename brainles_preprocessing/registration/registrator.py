@@ -8,6 +8,7 @@ class Registrator(ABC):
     #     self.backend = backend
 
     # Maps the shared interpolator names ("linear", "nearestNeighbor") to the backend-specific value.
+    # Note that other backend-specific name (e.g. "bSpline" for ANTs) are passed through unchanged and validated by the backend itself.
     # None means the backend does not support choosing an interpolator.
     INTERPOLATOR_MAP: Optional[Dict[str, str]] = None
 
