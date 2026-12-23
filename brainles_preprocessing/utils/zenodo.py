@@ -174,9 +174,7 @@ class ZenodoRecord:
                     error_detail = response.text.strip()
 
                 if response.status_code == 404:
-                    error_prefix = (
-                        f"Cannot find record '{self.record_id}' on Zenodo"
-                    )
+                    error_prefix = f"Cannot find record '{self.record_id}' on Zenodo"
                 else:
                     error_prefix = (
                         f"Failed to fetch record '{self.record_id}' from Zenodo"
