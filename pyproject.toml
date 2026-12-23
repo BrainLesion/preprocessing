@@ -61,7 +61,7 @@ scipy = "^1.14"
 
 
 # hd-bet reqs
-brainles_hd_bet = ">=0.0.10, <1.0.0"
+brainles_hd_bet = ">=0.0.12, <1.0.0"
 
 # utils
 tqdm = "^4.64.1"
