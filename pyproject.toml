@@ -88,7 +88,7 @@ synthstrip = ["nipreps-synthstrip"]
 
 [tool.poetry.group.dev.dependencies]
 pytest = ">=8.1.1"
-black = "^24.3.0"
+black = "26.10.1"
 
 [tool.poetry.group.docs]
 optional = true
