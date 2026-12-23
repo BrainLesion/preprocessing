@@ -61,7 +61,7 @@ scipy = "^1.14"
 
 
 # hd-bet reqs
-brainles_hd_bet = ">=0.0.10, <1.0.0"
+brainles_hd_bet = ">=0.0.12, <1.0.0"
 
 # utils
 tqdm = "^4.64.1"
@@ -88,7 +88,7 @@ synthstrip = ["nipreps-synthstrip"]
 
 [tool.poetry.group.dev.dependencies]
 pytest = ">=8.1.1"
-black = "^24.3.0"
+black = "26.10.1"
 
 [tool.poetry.group.docs]
 optional = true
