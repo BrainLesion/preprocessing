@@ -155,16 +155,16 @@ def run_quickshear(bet_img: nb.nifti1.Nifti1Image, buffer: int = 10) -> NDArray:
     slope = ydiffs[0] / xdiffs[0]
 
     yint = low[1][0] - (low[0][0] * slope) - buffer
-    ys = np.arange(0, mask_RPS.shape[1]) * slope + yint
     defaced_mask_RPS = np.ones(mask_RPS.shape, dtype="bool")
 
-    for x in np.nonzero(ys > 0)[0]:
-        # Read the cutoff from ys[x]: zipping the filtered indices with the
-        # unfiltered ys array pairs each position with the wrong cutoff
-        # whenever ys starts with a nonpositive prefix, and a negative cutoff
-        # would make the slice erase the wrong region.
-        y_clipped = min(int(ys[x]), mask_RPS.shape[2])
-        defaced_mask_RPS[:, x, :y_clipped] = 0
+    # The cut line in the sagittal (P, S) plane is S = slope * P + yint.
+    # For every P position x, remove all voxels below the line (S < y) in every
+    # sagittal slice, i.e. the cut is a plane. Clipping y to [0, shape_S] means
+    # that a line below the volume removes nothing and a line above it removes
+    # the whole column.
+    for x in range(mask_RPS.shape[1]):
+        y = max(0, min(mask_RPS.shape[2], int(x * slope + yint)))
+        defaced_mask_RPS[:, x, :y] = 0
 
     defaced_mask = nb.orientations.apply_orientation(defaced_mask_RPS, from_RPS)
 
