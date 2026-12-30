@@ -65,7 +65,7 @@ brainles_hd_bet = ">=0.0.12, <1.0.0"
 
 # utils
 tqdm = "^4.64.1"
-auxiliary = ">=0.3.1"
+auxiliary = ">=0.5.0"
 rich = "^13.6.0"
 loguru = "^0.7.3"
 
